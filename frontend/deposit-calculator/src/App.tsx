@@ -29,8 +29,8 @@ export default function App() {
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<{ total: number; profit: number } | null>(null);
 
+  //inline func
   const parsed = useMemo(() => {
-    // разрешим ввод с запятой: "8,5"
     const a = Number(amount.replace(',', '.'));
     const m = Number(months.replace(',', '.'));
     const r = Number(rate.replace(',', '.'));
@@ -44,7 +44,6 @@ export default function App() {
     if (!Number.isFinite(parsed.m) || parsed.m <= 0) e.months = 'Введите число больше 0';
     if (!Number.isFinite(parsed.r) || parsed.r <= 0) e.rate = 'Введите число больше 0';
 
-    // можно слегка приблизить к ТЗ (не обязательно, но полезно)
     if (Number.isFinite(parsed.a) && (parsed.a < 1000 || parsed.a > 10_000_000))
       e.amount = 'Сумма: от 1 000 до 10 000 000';
     if (Number.isFinite(parsed.m) && (!Number.isInteger(parsed.m) || parsed.m < 1 || parsed.m > 60))
@@ -68,7 +67,7 @@ export default function App() {
     try {
       const data = await calculateDeposit({
         amount: parsed.a,
-        month: Math.trunc(parsed.m),
+        months: Math.trunc(parsed.m),
         rate: parsed.r,
       });
       setResult(data);
